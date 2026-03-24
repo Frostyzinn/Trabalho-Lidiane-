@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Post</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">Criar Conteúdo</header>
+
+<main class="container">
+    <div class="card" style="display: flex; flex-direction: column; gap: 15px;">
+        <div class="upload-area" style="border: 2px dashed #ccc; padding: 40px; text-align: center; border-radius: 15px; cursor: pointer;">
+            <span style="font-size: 40px;">📸</span>
+            <p style="color: var(--text-sub);">Toque para selecionar uma foto ou vídeo</p>
+            <input type="file" id="imageInput" style="display: none;">
+        </div>
+        
+        <textarea id="caption" placeholder="Escreva uma legenda reflexiva sobre interseccionalidade..." 
+                  style="width: 100%; height: 120px; border: none; font-size: 1rem; outline: none; resize: none;"></textarea>
+        
+        <button id="postBtn" style="background: var(--primary); color: white; border: none; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer;">
+            Publicar Agora
+        </button>
+    </div>
+</main>
+
+<nav class="navbar">
+    <a href="index.html">🏠</a>
+    <a href="explore.html">🔍</a>
+    <a href="post.html" style="color: var(--primary);">➕</a>
+    <a href="notifications.html">❤️</a>
+    <a href="perfil.html">👤</a>
+</nav>
+
+</body>
+</html>

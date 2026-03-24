@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - EmpoderaIntersec</title>
+    <style>
+        /* --- CONFIGURAÇÕES GLOBAIS --- */
+        :root {
+            --primary: #8e44ad; 
+            --background: #fafafa;
+            --text: #262626;
+            --border: #dbdbdb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            /* Importante: respiro para a navbar não cobrir as fotos */
+            padding-bottom: 80px; 
+        }
+
+        /* --- BARRA SUPERIOR --- */
+        .topbar {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        /* --- HEADER DO PERFIL --- */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px 15px;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-pic {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            padding: 3px;
+            background: #fff;
+            margin-bottom: 15px;
+        }
+
+        .username {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .bio-text {
+            color: #666;
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-container div {
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .stats-container strong {
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        .stats-container small {
+            color: #8e8e8e;
+            font-size: 0.8rem;
+        }
+
+        /* --- GRID DE POSTS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin-top: 10px;
+        }
+
+        .grid img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .grid img:hover {
+            opacity: 0.8;
+        }
+
+        /* --- NAVBAR CORRIGIDA --- */
+        .navbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%; /* Garante que ocupe a largura toda */
+            height: 65px;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            z-index: 1000; /* Fica acima de tudo */
+            padding-bottom: env(safe-area-inset-bottom); /* Suporte para iPhone */
+        }
+
+        .navbar a {
+            text-decoration: none;
+            font-size: 1.6rem;
+            color: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20%;
+            height: 100%;
+        }
+
+        /* --- MODAL (ZOOM) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            cursor: zoom-out;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            animation: zoomAnim 0.3s ease-out;
+        }
+
+        #caption {
+            text-align: center;
+            color: white;
+            padding: 15px;
+            font-size: 1rem;
+        }
+
+        @keyframes zoomAnim {
+            from {transform: scale(0.8); opacity: 0;} 
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        /* Desktop */
+        @media (min-width: 768px) {
+            .grid { gap: 15px; }
+            .grid img { border-radius: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">Meu Perfil</header>
+
+<main class="container">
+    <section class="profile-header">
+        <img src="Gemini_Generated_Image_oqldfyoqldfyoqld.png" alt="Foto de Perfil @empoderaintersec" class="profile-pic">
+        <h2 class="username">@empoderaintersec</h2>
+        <p class="bio-text">Educação e Interseccionalidade</p>
+        
+        <div class="stats-container">
+            <div><strong>12</strong><small>Posts</small></div>
+            <div><strong>1.5k</strong><small>Seguidores</small></div>
+            <div><strong>450</strong><small>Seguindo</small></div>
+        </div>
+    </section>
+
+    <div class="grid">
+        <img src="WhatsApp Image 2026-03-23 at 08.02.49 (1).jpeg" alt="Educação Libertadora">
+        <img src="WhatsApp Image 2026-03-23 at 08.02.49 (2).jpeg" alt="Feminismo Negro">
+        <img src="WhatsApp Image 2026-03-23 at 08.02.49 (3).jpeg" alt="Luta de Classes">
+        <img src="WhatsApp Image 2026-03-23 at 08.02.49 (4).jpeg" alt="Transformação Social">
+    </div>
+</main>
+
+<div id="imageModal" class="modal">
+    <div style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <img class="modal-content" id="imgAmpliada">
+        <div id="caption"></div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <a href="index.html">🏠</a>
+    <a href="explore.html">🔍</a>
+    <a href="post.html">➕</a>
+    <a href="notifications.html">❤️</a>
+    <a href="perfil.html" style="color: var(--primary);">👤</a>
+</nav>
+
+<script>
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("imgAmpliada");
+    const captionText = document.getElementById("caption");
+    const imagens = document.querySelectorAll('.grid img');
+
+    imagens.forEach(img => {
+        img.onclick = function() {
+            modal.style.display = "flex"; // Usando flex para centralizar
+            modalImg.src = this.src;
+            captionText.innerHTML = this.alt;
+        }
+    });
+
+    // Fecha ao clicar fora ou na imagem
+    modal.onclick = function() {
+        modal.style.display = "none";
+    }
+</script>
+
+</body>
+</html>

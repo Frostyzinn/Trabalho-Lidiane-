@@ -1,0 +1,196 @@
+/* Paleta de Cores Vivas: Tons de Vermelho e Fogo */
+:root {
+    --primary-gradient: linear-gradient(135deg, #d31027, #ea384d); /* Vermelho Intenso para Coral */
+    --accent: #ff9f43;         /* Laranja Suave para botões e detalhes */
+    --bg-light: #fdfdfd;       /* Fundo quase branco para contraste */
+    --card-bg: #ffffff;
+    --text-main: #2d3436;
+    --text-on-red: #ffffff;
+    --shadow-red: 0 8px 25px rgba(211, 16, 39, 0.2);
+    --radius: 20px;
+    --transition: all 0.3s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    padding-bottom: 100px;
+}
+
+/* Header com Gradiente Vermelho */
+.topbar {
+    background: var(--primary-gradient);
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(211, 16, 39, 0.3);
+}
+
+.topbar h1 {
+    color: var(--text-on-red);
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Container do Feed */
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 15px;
+}
+
+/* Stories com Borda Vermelha Neon */
+.stories {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+}
+
+.stories::-webkit-scrollbar { display: none; }
+
+.story-ring {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    padding: 3px;
+    background: var(--primary-gradient);
+    box-shadow: 0 4px 10px rgba(211, 16, 39, 0.25);
+}
+
+.story-ring img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid white;
+    object-fit: cover;
+}
+
+/* Cards de Post com Vermelho */
+.post {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    margin-bottom: 25px;
+    overflow: hidden;
+    box-shadow: var(--shadow-red);
+    border: 1px solid rgba(211, 16, 39, 0.05);
+}
+
+.post img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+.post-content {
+    padding: 20px;
+}
+
+.post-content strong {
+    color: #d31027; /* Nome do usuário em destaque */
+}
+
+/* Ícones de Ação */
+.actions {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.actions span {
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.actions span:hover {
+    color: #ff4d4d;
+    transform: scale(1.2);
+}
+
+/* Navbar "Floating Dock" Refinada */
+.navbar {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    max-width: 380px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    border-radius: 50px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(211, 16, 39, 0.15);
+}
+
+.navbar a {
+    text-decoration: none;
+    font-size: 1.7rem;
+    transition: var(--transition);
+}
+
+.navbar a:hover {
+    color: #d31027;
+    transform: translateY(-5px);
+}
+
+/* Botão de Upload Customizado */
+.btn-upload {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(211, 16, 39, 0.3);
+}
+
+/* Estilo para cada post individual */
+.post {
+    background: #fff;
+    border: 1px solid #dbdbdb;
+    margin-bottom: 25px; /* Espaço entre um post e outro */
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.post img {
+    width: 100%;
+    display: block;
+}
+
+.post-content {
+    padding: 15px;
+}
+
+.post-content p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.actions {
+    color: #8e8e8e;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.actions span {
+    margin-right: 15px;
+    cursor: pointer;
+}

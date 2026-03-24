@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorar - EmpoderaIntersec</title>
+    <style>
+        /* --- CSS DO FEED --- */
+        :root {
+            --primary: #8e44ad; 
+            --background: #fafafa;
+            --text: #262626;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --border: #dbdbdb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            padding-bottom: 70px; /* Espaço para a navbar */
+        }
+
+        /* Barra Superior */
+        .topbar {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* Barra de Pesquisa */
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            background: #fff;
+            box-shadow: var(--shadow);
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Grid de Imagens (Estilo Instagram) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .grid img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .grid img:hover {
+            opacity: 0.9;
+            transform: scale(0.98);
+        }
+
+        /* --- CSS DO MODAL (IMAGEM AMPLIADA) --- */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 2000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            cursor: zoom-out;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 12px;
+            animation: zoomAnim 0.3s ease;
+        }
+
+        #caption {
+            margin: auto;
+            display: block;
+            width: 80%;
+            text-align: center;
+            color: #fff;
+            padding: 20px 0;
+            font-weight: 500;
+        }
+
+        @keyframes zoomAnim {
+            from {transform: scale(0.7); opacity: 0;} 
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        /* Barra de Navegação Inferior */
+        .navbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            font-size: 1.5rem;
+            color: #555;
+        }
+
+        /* Responsividade para Desktop */
+        @media (min-width: 768px) {
+            .grid { gap: 15px; }
+            .grid img { border-radius: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">Explorar</div>
+
+<main class="container">
+    <div class="search-container" style="margin-bottom: 20px;">
+        <input type="text" placeholder="Pesquisar temas, autoras...">
+    </div>
+
+    <div class="grid">
+        <img src="Captura de tela 2026-03-24 175124.png" alt="Trabalho e Desumanização">
+        <img src="Captura de tela 2026-03-24 175136.png" alt="Conceito de Mulher">
+        <img src="Captura de tela 2026-03-24 175147.png" alt="Luta por Igualdade">
+        <img src="Captura de tela 2026-03-24 175157.png" alt="Sistema Prisional">
+        <img src="WhatsApp Image 2026-03-23 at 08.02.49.jpeg" alt="Unir para Transformar">
+    </div>
+</main>
+
+<div id="imageModal" class="modal">
+    <img class="modal-content" id="imgAmpliada">
+    <div id="caption"></div>
+</div>
+
+<nav class="navbar">
+    <a href="index.html">🏠</a>
+    <a href="explore.html" style="color: var(--primary);">🔍</a>
+    <a href="post.html">➕</a>
+    <a href="notifications.html">❤️</a>
+    <a href="perfil.html">👤</a>
+</nav>
+
+<script>
+    // Seleciona os elementos necessários
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("imgAmpliada");
+    const captionText = document.getElementById("caption");
+    const imagens = document.querySelectorAll('.grid img');
+
+    // Adiciona o evento de clique em cada imagem do feed
+    imagens.forEach(img => {
+        img.onclick = function() {
+            modal.style.display = "block";
+            modalImg.src = this.src;
+            captionText.innerHTML = this.alt; // Usa o texto alternativo como legenda
+        }
+    });
+
+    // Fecha o modal ao clicar em qualquer lugar (no fundo escuro)
+    modal.onclick = function() {
+        modal.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
